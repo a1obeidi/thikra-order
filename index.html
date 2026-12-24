@@ -29,12 +29,13 @@ label.t span{font-weight:400;color:var(--mut)}
 .f input,.f select{width:100%;min-height:52px;font:inherit;color:inherit;background:var(--p);border:1px solid var(--edge);border-radius:12px;padding:10px 14px}
 .f input[dir=ltr]{text-align:right}
 [aria-invalid=true]{border-color:var(--bad)!important;border-width:2px!important}
-.opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
-.opts label{position:relative;display:flex}
-.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opts span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:6px 4px;text-align:center;line-height:1.35;border:1px solid var(--edge);border-radius:12px}
-.opts input:checked+span{background:var(--sel);border-color:var(--orf);box-shadow:inset 0 0 0 1px var(--orf);font-weight:700}
-.opts input:focus-visible+span,.f input:focus-visible,.f select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--orf);outline-offset:2px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 52px 40px 52px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.st button{width:52px;height:52px;padding:0;border:1px solid var(--edge);border-radius:12px;background:var(--p);color:var(--orf);font:inherit;font-size:26px;line-height:1;cursor:pointer;touch-action:manipulation}
+.st button:active{background:var(--sel)}.st button[aria-disabled=true]{border-color:var(--line);color:var(--edge);cursor:default}
+.st input{width:100%;border:0;padding:0;background:none;color:inherit;font:inherit;font-size:20px;text-align:center}
+.st.on span,.st.on input{font-weight:700}
+.tot{margin:0;padding-top:12px;border-top:1px solid var(--line);font-weight:600}
+.f input:focus-visible,.f select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--orf);outline-offset:2px}
 .err{color:var(--bad);font-size:15px;margin:6px 0 0}.err:empty{display:none}
 .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:10px 18px;border:0;border-radius:14px;background:var(--orf);color:var(--onor);font:inherit;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer}
 .go:active{transform:translateY(1px)}.go[disabled]{background:var(--line);color:var(--mut);cursor:default}
@@ -55,13 +56,12 @@ label.t span{font-weight:400;color:var(--mut)}
   <p class="mut">اكتب معلوماتك، وراح نراسلك حتى نأكد الطلب والسعر.</p>
   <section>
     <h2>الطلب</h2>
-    <fieldset id="f-type"><legend>كتاب لو مجلة؟</legend><div class="opts">
-      <label><input type="radio" name="type" value="كتاب"><span>كتاب</span></label><label><input type="radio" name="type" value="مجلة"><span>مجلة</span></label></div><p class="err" id="e-type"></p></fieldset>
-    <fieldset id="f-size"><legend>الحجم</legend><div class="opts">
-      <label><input type="radio" name="size" value="كبير A4"><span>كبير<bdi>A4</bdi></span></label><label><input type="radio" name="size" value="وسط B5"><span>وسط<bdi>B5</bdi></span></label><label><input type="radio" name="size" value="صغير A5"><span>صغير<bdi>A5</bdi></span></label></div><p class="err" id="e-size"></p></fieldset>
-    <p class="mut" id="mag" hidden>المجلة تكون بحجم كبير <bdi>A4</bdi>.</p>
-    <fieldset id="f-qty"><legend>العدد</legend><div class="opts">
-      <label><input type="radio" name="qty" value="1" checked><span>1</span></label><label><input type="radio" name="qty" value="2"><span>2</span></label><label><input type="radio" name="qty" value="3"><span>3</span></label><label><input type="radio" name="qty" value="4"><span>4</span></label><label><input type="radio" name="qty" value="5"><span>5</span></label></div></fieldset>
+    <fieldset id="f-items"><legend>شنو تحب تطلب؟</legend><p class="mut">تكدر تختار كتاب ومجلة سوية، لحد 5 بالطلب.</p>
+      <div class="st"><span id="n-a4">كتاب كبير <bdi>A4</bdi></span><button type="button" data-k="a4" data-d="-1" aria-label="نقّص كتاب كبير A4">−</button><input name="a4" value="0" readonly tabindex="-1" aria-labelledby="n-a4"><button type="button" data-k="a4" data-d="1" aria-label="زيد كتاب كبير A4">+</button></div>
+      <div class="st"><span id="n-b5">كتاب وسط <bdi>B5</bdi></span><button type="button" data-k="b5" data-d="-1" aria-label="نقّص كتاب وسط B5">−</button><input name="b5" value="0" readonly tabindex="-1" aria-labelledby="n-b5"><button type="button" data-k="b5" data-d="1" aria-label="زيد كتاب وسط B5">+</button></div>
+      <div class="st"><span id="n-a5">كتاب صغير <bdi>A5</bdi></span><button type="button" data-k="a5" data-d="-1" aria-label="نقّص كتاب صغير A5">−</button><input name="a5" value="0" readonly tabindex="-1" aria-labelledby="n-a5"><button type="button" data-k="a5" data-d="1" aria-label="زيد كتاب صغير A5">+</button></div>
+      <div class="st"><span id="n-mag">مجلة <bdi>A4</bdi></span><button type="button" data-k="mag" data-d="-1" aria-label="نقّص مجلة A4">−</button><input name="mag" value="0" readonly tabindex="-1" aria-labelledby="n-mag"><button type="button" data-k="mag" data-d="1" aria-label="زيد مجلة A4">+</button></div>
+      <p class="tot" id="tot" role="status"></p><p class="err" id="e-items"></p></fieldset>
   </section>
   <section>
     <h2>معلوماتك</h2>
@@ -99,21 +99,24 @@ const rnd = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toStr
 let who = box.get('who'); if (!/^[a-z0-9]{8,24}$/.test(who || '')) box.set('who', who = rnd(6));
 const phoneOf = t => { const m = latin(t).replace(/\D/g, '').match(/^(?:00964|964)?0?(7\d{9})$/); return m ? '0' + m[1] : ''; };
 
-const KEEP = ['type', 'size', 'qty', 'name', 'phone', 'governorate', 'address', 'instagram', 'telegram'], WEEK = 6048e5;
+const KINDS = { a4: ['كتاب', 'كبير A4'], b5: ['كتاب', 'وسط B5'], a5: ['كتاب', 'صغير A5'], mag: ['مجلة', 'كبير A4'] }, MOST = 5, total = () => Object.keys(KINDS).reduce((t, k) => t + +E[k].value, 0);
+const KEEP = [...Object.keys(KINDS), 'name', 'phone', 'governorate', 'address', 'instagram', 'telegram'], WEEK = 6048e5;
 let draft = box.get('draft'); if (!draft || Date.now() - draft.at > WEEK) draft = { sub: rnd(16) };
 KEEP.forEach(k => { if (draft[k]) E[k].value = draft[k]; });
-const mag = () => { const m = E.type.value === 'مجلة'; $('#f-size').hidden = m; $('#mag').hidden = !m; };
-$('#tgf').hidden = app === 'w'; mag();
-F.oninput = e => { mag(); clear(e.target.name); draft.at = Date.now(); KEEP.forEach(k => draft[k] = E[k].value); box.set('draft', draft); };
+const count = () => { const t = total(); document.querySelectorAll('.st button').forEach(b => { const n = +E[b.dataset.k].value; b.setAttribute('aria-disabled', b.dataset.d > 0 ? t >= MOST : !n); b.parentNode.classList.toggle('on', n > 0); }); $('#tot').textContent = t ? `المجموع: ${t}${t >= MOST ? '، وهذا أكثر شي بالطلب الواحد' : ''}` : ''; };
+$('#f-items').onclick = e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const i = E[b.dataset.k]; i.value = +i.value + +b.dataset.d; i.dispatchEvent(new Event('input', { bubbles: true })); };
+$('#tgf').hidden = app === 'w'; count();
+F.oninput = e => { count(); clear(KINDS[e.target.name] ? 'items' : e.target.name); draft.at = Date.now(); KEEP.forEach(k => draft[k] = E[k].value); box.set('draft', draft); };
 
-const FIX = { type: 'اختار كتاب لو مجلة.', size: 'اختار الحجم.', name: 'اكتب اسمك.', phone: 'الرقم لازم يبدي بـ 07 ويكون 11 رقم.', governorate: 'اختار المحافظة.', address: 'اكتب العنوان.', instagram: 'اليوزر بالإنكليزي وبدون فراغات.', telegram: 'اليوزر بالإنكليزي وبدون فراغات.' };
+const FIX = { items: 'اختار كتاب أو مجلة على الأقل.', name: 'اكتب اسمك.', phone: 'الرقم لازم يبدي بـ 07 ويكون 11 رقم.', governorate: 'اختار المحافظة.', address: 'اكتب العنوان.', instagram: 'اليوزر بالإنكليزي وبدون فراغات.', telegram: 'اليوزر بالإنكليزي وبدون فراغات.' };
 const nick = (v, re) => { v = v.trim().replace(/^https?:\/\/[^/]+\//, '').replace(/[/?].*$/, '').replace(/^@+/, ''); return re.test(v) ? v : null; };
-const field = k => E[k] instanceof RadioNodeList ? E[k][0] : E[k];
-function clear(k) { const p = $('#e-' + k); if (p) p.textContent = ''; if (E[k] && !(E[k] instanceof RadioNodeList)) E[k].removeAttribute('aria-invalid'); }
-function show(bad) { bad.forEach(k => { $('#e-' + k).textContent = FIX[k]; if (!(E[k] instanceof RadioNodeList)) E[k].setAttribute('aria-invalid', 'true'); }); const el = field(bad[0]); el.closest('fieldset,.f').scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); }
+const field = k => k === 'items' ? $('.st button[data-d="1"]') : E[k];
+function clear(k) { const p = $('#e-' + k); if (p) p.textContent = ''; if (E[k]) E[k].removeAttribute('aria-invalid'); }
+function show(bad) { bad.forEach(k => { $('#e-' + k).textContent = FIX[k]; if (E[k]) E[k].setAttribute('aria-invalid', 'true'); }); const el = field(bad[0]); el.closest('fieldset,.f').scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); }
 function read() {
-  const v = Object.fromEntries(KEEP.map(k => [k, E[k].value.trim()])), bad = []; KEEP.forEach(clear);
-  if (!v.type) bad.push('type'); if (v.type === 'مجلة') v.size = 'كبير A4'; else if (!v.size) bad.push('size'); if (!v.name) bad.push('name');
+  const v = Object.fromEntries(KEEP.map(k => [k, E[k].value.trim()])), bad = []; KEEP.forEach(clear); clear('items');
+  v.items = Object.entries(KINDS).filter(([k]) => +v[k]).map(([k, [type, size]]) => ({ type, size, qty: +v[k] })); Object.keys(KINDS).forEach(k => delete v[k]);
+  if (!v.items.length) bad.push('items'); if (!v.name) bad.push('name');
   v.phone = phoneOf(v.phone); if (!v.phone) bad.push('phone'); if (!v.governorate) bad.push('governorate'); if (!v.address) bad.push('address');
   v.instagram = nick(v.instagram, /^[A-Za-z0-9._]{0,40}$/); if (v.instagram == null) bad.push('instagram');
   v.telegram = app === 'w' ? '' : nick(v.telegram, /^([A-Za-z0-9_]{3,40})?$/); if (v.telegram == null) bad.push('telegram');
@@ -134,10 +137,10 @@ F.onsubmit = async e => {
   const r = await post({ form: { ...v, sub: draft.sub, agent, channel: app, who, website: E.website.value } }, 3);
   clearTimeout(slow); busy = false; b.disabled = false; b.textContent = 'إرسال الطلب';
   if (r?.ok) { box.set('draft', null); const d = { at: Date.now(), v, app }; box.set('sent', d); return done(d, true); }
-  const k = { NAME: ['name'], PHONE: ['phone'], ADDRESS: ['address'], TYPE: ['type'], SIZE: ['size'] }[r?.error]; if (k) return show(k);
+  const k = { NAME: ['name'], PHONE: ['phone'], ADDRESS: ['address'], TYPE: ['items'], SIZE: ['items'], QTY: ['items'] }[r?.error]; if (k) return show(k);
   $('#note').textContent = r?.error === 'MANY' ? `وصلتنا طلبات هواي من هالرقم اليوم. راسلنا على تيليجرام @${TELEGRAM}.` : 'ما وصل الطلب لأن النت ضعيف. معلوماتك محفوظة، اضغط إرسال مرة ثانية.';
 };
-const text = d => { const v = d.v; return ['مرحباً، أرسلت طلب من الموقع', `الاسم: ${v.name}`, `التلفون: ${v.phone}`, `العنوان: ${v.governorate} - ${v.address}`, `الطلب: ${v.qty} × ${v.type} ${v.size}`, v.instagram && `الانستغرام: ${v.instagram}`].filter(Boolean).join('\n'); };
+const text = d => { const v = d.v; return ['مرحباً، أرسلت طلب من الموقع', `الاسم: ${v.name}`, `التلفون: ${v.phone}`, `العنوان: ${v.governorate} - ${v.address}`, `الطلب:${(v.items || [v]).map((i, n, all) => `${all.length > 1 ? '\n' : ' '}${i.qty} × ${i.type} ${i.size}`).join('')}`, v.instagram && `الانستغرام: ${v.instagram}`].filter(Boolean).join('\n'); };
 function done(d, fresh) {
   F.hidden = true; $('#done').hidden = false; const t = encodeURIComponent(text(d)), w = d.app === 'w', a = $('#chat'), b = $('#chat2'), has = !w || WHATSAPP;
   $('#dp').textContent = has ? `بقت خطوة وحدة: افتح ${w ? 'الواتساب' : 'التيليجرام'} وأرسل الرسالة الجاهزة، حتى نكمل وياك هناك.` : 'راح نراسلك قريباً حتى نأكد الطلب والسعر.';
